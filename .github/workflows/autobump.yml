@@ -68,21 +68,45 @@ jobs:
               continue
             fi
 
-            # Bump version
-            brew bump-formula-pr \
-              --write-only \
-              --no-audit \
-              --version="$latest" \
-              "$formula"
+            # Bump version. `brew bump-formula-pr --write-only` writes the
+            # updated url/sha256 before running its own update-python-resources
+            # pass (which lacks --ignore-main-package-cooldown and cannot
+            # resolve uv-only sources like paperless-ngx's patched sqlite-vec).
+            # If it exits non-zero only after updating the formula, fall through
+            # to the dedicated update-python-resources step below.
+            bump_ok=true
+            if ! brew bump-formula-pr \
+                   --write-only \
+                   --no-audit \
+                   --version="$latest" \
+                   "$formula"; then
+              bump_ok=false
+              if git diff --quiet "Formula/${name}.rb"; then
+                echo "::warning::Skipping ${name}: bump-formula-pr failed before updating the formula"
+                echo "::endgroup::"
+                continue
+              fi
+            fi
 
-            # Update Python resources if the formula has any.
+            # Update Python resources if the formula has any and bump-formula-pr
+            # did not already finish updating them.
             # No --version needed: bump-formula-pr --write-only already
             # updated the formula to $latest in-place above.
-            if grep -q "pypi_packages\|resource \"" "Formula/${name}.rb"; then
-              if ! brew update-python-resources \
-                     --ignore-non-pypi-packages \
-                     --ignore-main-package-cooldown \
-                     "$formula"; then
+            if [ "$bump_ok" = false ] && grep -q "pypi_packages\|resource \"" "Formula/${name}.rb"; then
+              if [ "$name" = "paperless-ngx" ]; then
+                python_bin="$(brew --prefix python@3.14)/libexec/bin/python"
+                [ -x "$python_bin" ] || python_bin="python3"
+                update_cmd=("$python_bin" .github/scripts/update-paperless-resources.py
+                  --formula "$formula"
+                  --formula-path "Formula/${name}.rb"
+                  --version "$latest")
+              else
+                update_cmd=(brew update-python-resources
+                  --ignore-non-pypi-packages
+                  --ignore-main-package-cooldown
+                  "$formula")
+              fi
+              if ! "${update_cmd[@]}"; then
                 git checkout -- "Formula/${name}.rb"
                 echo "::warning::Skipping ${name}: update-python-resources failed, will retry next run"
                 echo "::endgroup::"
