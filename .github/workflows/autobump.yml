@@ -112,6 +112,17 @@ jobs:
                 echo "::endgroup::"
                 continue
               fi
+            elif [ "$bump_ok" = true ] && [ "$name" = "paperless-ngx" ]; then
+              python_bin="$(brew --prefix python@3.14)/libexec/bin/python"
+              [ -x "$python_bin" ] || python_bin="python3"
+              if ! "$python_bin" .github/scripts/update-paperless-resources.py \
+                     --formula-path "Formula/${name}.rb" \
+                     --sync-psycopg-c-only; then
+                git checkout -- "Formula/${name}.rb"
+                echo "::warning::Skipping ${name}: psycopg-c sync failed, will retry next run"
+                echo "::endgroup::"
+                continue
+              fi
             fi
 
             # Create PR if there are changes
@@ -133,12 +144,7 @@ jobs:
           Automated version bump from ${current} to ${latest}.
 
           - Version and checksum updated via \`brew bump-formula-pr\`
-          - Python resources updated via \`brew update-python-resources\`
-
-          > [!NOTE]
-          > Review the Python resource changes. The \`psycopg-c\` resource at the
-          > end of the file (added via \`send\`) is not managed by
-          > \`update-python-resources\` and may need a manual update.
+          - Python resources updated via \`brew update-python-resources\` (and \`psycopg-c\` synced to match \`psycopg\`)
           EOF
               )
             fi

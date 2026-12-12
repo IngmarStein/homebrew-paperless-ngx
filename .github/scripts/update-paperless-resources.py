@@ -7,9 +7,10 @@ fails when resolving dependencies directly against the release tarball.
 
 This script fetches upstream `pyproject.toml` for the target version, strips
 dependencies backed by URL entries in `[tool.uv.sources]`, syncs the pinned
-`torch==X.Y.*` exclude series to match what upstream resolves, and runs
+`torch==X.Y.*` exclude series to match what upstream resolves, runs
 `brew update-python-resources` against a temporary metadata-only sdist tarball
-before restoring the formula's real `url`.
+before restoring the formula's real `url`, and keeps the manual `psycopg-c`
+resource synced to the `psycopg` resource version.
 """
 
 from __future__ import annotations
@@ -52,6 +53,50 @@ def fetch_pyproject(version: str) -> dict:
     req = urllib.request.Request(url, headers={"User-Agent": "homebrew-paperless-ngx-autobump"})
     with urllib.request.urlopen(req, timeout=30) as resp:
         return tomllib.loads(resp.read().decode("utf-8"))
+
+
+def fetch_pypi_sdist(package: str, version: str) -> tuple[str, str]:
+    url = f"https://pypi.org/pypi/{package}/{version}/json"
+    req = urllib.request.Request(url, headers={"User-Agent": "homebrew-paperless-ngx-autobump"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    for dist in data.get("urls", []):
+        if dist.get("packagetype") == "sdist":
+            return dist["url"], dist["digests"]["sha256"]
+    raise RuntimeError(f"No sdist found on PyPI for {package}=={version}")
+
+
+def sync_psycopg_c(formula_path: Path) -> None:
+    formula_text = formula_path.read_text(encoding="utf-8")
+    psycopg_match = re.search(
+        r'resource "psycopg" do\n\s+url "https://files\.pythonhosted\.org/[^"]+/psycopg-([^"/]+)\.tar\.gz"',
+        formula_text,
+    )
+    if not psycopg_match:
+        return
+    target_version = psycopg_match.group(1)
+
+    psycopg_c_re = re.compile(
+        r'(send\(:resource, "psycopg-c"\) do\n'
+        r'\s+url ")([^"]+)("\n'
+        r'\s+sha256 ")([^"]+)("\n'
+        r'\s+end)'
+    )
+    psycopg_c_match = psycopg_c_re.search(formula_text)
+    if not psycopg_c_match:
+        return
+    current_url = psycopg_c_match.group(2)
+    if current_url.endswith(f"/psycopg_c-{target_version}.tar.gz"):
+        return
+
+    new_url, new_sha256 = fetch_pypi_sdist("psycopg-c", target_version)
+    print(f"Updating psycopg-c resource to {target_version}")
+    updated_text = psycopg_c_re.sub(
+        lambda m: f"{m.group(1)}{new_url}{m.group(3)}{new_sha256}{m.group(5)}",
+        formula_text,
+        count=1,
+    )
+    formula_path.write_text(updated_text, encoding="utf-8")
 
 
 def find_brew_python(formula_text: str) -> Path:
@@ -116,10 +161,17 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--formula", default="ingmarstein/paperless-ngx/paperless-ngx")
     parser.add_argument("--formula-path", type=Path, default=Path("Formula/paperless-ngx.rb"))
-    parser.add_argument("--version", required=True)
+    parser.add_argument("--version")
+    parser.add_argument("--sync-psycopg-c-only", action="store_true")
     args = parser.parse_args()
 
     formula_path: Path = args.formula_path
+    if args.sync_psycopg_c_only:
+        sync_psycopg_c(formula_path)
+        return 0
+    if not args.version:
+        parser.error("--version is required unless --sync-psycopg-c-only is set")
+
     formula_text = formula_path.read_text(encoding="utf-8")
 
     url_matches = list(re.finditer(r'^  url "([^"]+)"$', formula_text, flags=re.MULTILINE))
@@ -173,7 +225,7 @@ def main() -> int:
                 ],
                 check=False,
             )
-            return res.returncode
+            returncode = res.returncode
         finally:
             current_text = formula_path.read_text(encoding="utf-8")
             if temp_url_line not in current_text:
@@ -182,6 +234,10 @@ def main() -> int:
                 current_text.replace(temp_url_line, orig_url_line, 1),
                 encoding="utf-8",
             )
+
+    if returncode == 0:
+        sync_psycopg_c(formula_path)
+    return returncode
 
 
 if __name__ == "__main__":
