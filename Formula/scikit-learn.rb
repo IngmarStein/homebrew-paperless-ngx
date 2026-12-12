@@ -9,10 +9,10 @@ class ScikitLearn < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/ingmarstein/paperless-ngx"
-    rebuild 1
-    sha256 cellar: :any, arm64_golden_gate: "a3503de470af6fef329ab27223beb6b0061d8ba4e17d45204fa7db6a4f7886a4"
-    sha256 cellar: :any, arm64_tahoe:       "0808f49c418ae595bd8dff568baca806c49a29b5291f86be4bc2d20dc28e13ed"
-    sha256 cellar: :any, x86_64_linux:      "304f119026b9b792558ebe2203d848515942022364abe652abfd8ee8b962f78b"
+    manifest_sha256 "275df95518dba54cf8d09fee83d88c4e45a6a1372ac35769cac21ae3b19760c7"
+    sha256 cellar: :any, arm64_golden_gate: "000407d1e3749df9c9df7c5e76e5b89e981f70e595865e61d8f96eed01278ecb"
+    sha256 cellar: :any, arm64_tahoe:       "2b5d40d5144c78f0586efc51fc3504bcce3b7d9f5e9728902498e0593acd0549"
+    sha256 cellar: :any, x86_64_linux:      "ef2af6b036ae2c12a0f6d9ed3e0aa93fcf23ac164abbaabaff70e5c48dd77c67"
   end
 
   depends_on "cython" => :build
