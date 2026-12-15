@@ -3,8 +3,8 @@ class PaperlessNgx < Formula
 
   desc "Scan, index and archive all your physical documents"
   homepage "https://docs.paperless-ngx.com/"
-  url "https://github.com/paperless-ngx/paperless-ngx/releases/download/v3.6.0/paperless-ngx-v3.6.0.tar.xz"
-  sha256 "b2904123d36d8fd45f3590696906f068f4bb7602a7e88318df7b00fe6ee66ad7"
+  url "https://github.com/paperless-ngx/paperless-ngx/releases/download/v3.6.1/paperless-ngx-v3.6.1.tar.xz"
+  sha256 "df4e292a3cbaf0fea77675f9172dea2f6534f74efa00baf180aea1bf4280327b"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -236,8 +236,8 @@ class PaperlessNgx < Formula
   end
 
   resource "django-auditlog" do
-    url "https://files.pythonhosted.org/packages/c0/59/7439889cd3ccff70436bb30b11d7d5d1297396c3a56877fa91153105b1a9/django_auditlog-3.4.2.tar.gz"
-    sha256 "c4682982f2a7e18867a0893b4242fcc1608ed8256a1ddf885b5f80120addc2a3"
+    url "https://files.pythonhosted.org/packages/8a/30/2060a726b147d1d15d817cf33cedcfb5c3ad3a6548f01a8c7027eb2ca4a5/django_auditlog-3.4.3.tar.gz"
+    sha256 "c1dd5c312ca5cca9612dfea200ce4ebc1e3b1fba7aad99688d9bd5c0a6badd17"
   end
 
   resource "django-cachalot" do
@@ -311,8 +311,8 @@ class PaperlessNgx < Formula
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/52/aa/8ccff8da9a27e089727fcffd3c5b61708383217e47eb1e1b8af37b1dd166/filelock-4.2.12.tar.gz"
-    sha256 "7e7da24d3ac39268b0f156e56870001de44886318f092f9d851e692f7114d6dd"
+    url "https://files.pythonhosted.org/packages/40/b8/a74f3f881abc18a1c5a79db682eeaef2913703dc9c1b7abb39b880285f5b/filelock-4.3.3.tar.gz"
+    sha256 "91d2427a74e2a5e78a1c94fc348dc8803b5f3f64dc5d6e6bab10bad29278650f"
   end
 
   resource "filetype" do
@@ -636,8 +636,8 @@ class PaperlessNgx < Formula
   end
 
   resource "openai" do
-    url "https://files.pythonhosted.org/packages/2a/bc/3c0d9bae5d46d714a40b39477eb205e2fac3fef76945865d01994b4e4c63/openai-3.66.0.tar.gz"
-    sha256 "2764e304af68a61827c3f27f9e6aaf613fbdcad7c37a34b098f5a51e5fe4c934"
+    url "https://files.pythonhosted.org/packages/a8/77/d50158769fc3c645b55c50c9eb9d35e958b3fe13f1869ccf5144dcc5ad86/openai-3.68.0.tar.gz"
+    sha256 "a04a68c6806814da43fef48d889533437f7407b0ac676444447604b6032e006a"
   end
 
   resource "packaging" do
@@ -876,8 +876,8 @@ class PaperlessNgx < Formula
   end
 
   resource "tinytag" do
-    url "https://files.pythonhosted.org/packages/38/0f/fae085b7f19fe0c67b68e6d70098ac6cd046cc498f253f5ee56a3dd03bbc/tinytag-2.3.2.tar.gz"
-    sha256 "021d711cdbdbf840d3b67b976cb34dadc58d2fcfd490eb74ef9602b37b991414"
+    url "https://files.pythonhosted.org/packages/72/4e/5af8ebc76e9d51e7f52718e1e804e9a79c85ef491aeb9ff0f2c72490d383/tinytag-2.3.3.tar.gz"
+    sha256 "3a0c13f821f7740d1347093c2b815d9430dc0ee61d233aa030fd6a18e08b5315"
   end
 
   resource "tokenizers" do
@@ -901,8 +901,8 @@ class PaperlessNgx < Formula
   end
 
   resource "transformers" do
-    url "https://files.pythonhosted.org/packages/38/72/8777364cce07ee8b3948302f06862a0540a5e95f4215c9528cc517d635ac/transformers-5.27.0.tar.gz"
-    sha256 "e01dad916e1ac27a24b7d2c3559baf41ed43bfa47541d414fb58fabbe14243dc"
+    url "https://files.pythonhosted.org/packages/ff/fd/cdf354c9faffe2f2f1b5b3bc083dd489131472918d5c3a9cca695429ef45/transformers-5.27.1.tar.gz"
+    sha256 "856be8089a0902c0f5e4fdeadd1b45ce214d91b1a4ade4fb7ad99d262e4e0c4f"
   end
 
   resource "truststore" do
