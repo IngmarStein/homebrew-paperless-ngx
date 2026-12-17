@@ -14,10 +14,10 @@ class PaperlessNgx < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/ingmarstein/paperless-ngx"
-    manifest_sha256 "44c437042ec6d126e7da76321bff88f3987e851ba11bf7237ebc8fde74f00027"
-    sha256 cellar: :any, arm64_golden_gate: "946194dfb1af3fb503f1799bf5cbc21d8fb9c2130add1fef5535f65867a31f10"
-    sha256 cellar: :any, arm64_tahoe:       "6b3702eff8667653da6f8193af409b9fd3d50f692cb84417439db984f0859247"
-    sha256 cellar: :any, x86_64_linux:      "0cbeb1d0ace991dbb2cdf6d5627da6fd02bb5675715db0ea9d40104d2e810b97"
+    manifest_sha256 "dff0654a63099ab02b4ba95240b6cfd6f228769a1e149dd8f39795134fa26d5e"
+    sha256 cellar: :any, arm64_golden_gate: "abe351834edf9f8b66590b1d97bf3efb8dd03f33d6f551bd665541cf55a443d7"
+    sha256 cellar: :any, arm64_tahoe:       "24c04efcf61637291d644d636b4082eb584476c4dd0097afc2ed9c81c38bbcb8"
+    sha256 cellar: :any, x86_64_linux:      "6b8447fcc805e1226d6357c32142ce9c4c74405c592f0ecc31d37fcb9bf34368"
   end
 
   # `turbohtml` builds with meson and requires the `patchelf` Python package on Linux,
