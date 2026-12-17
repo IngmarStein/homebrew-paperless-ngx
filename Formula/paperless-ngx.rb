@@ -1004,8 +1004,12 @@ class PaperlessNgx < Formula
     # sqlite-vec has no source distribution on PyPI at all.
     # torch is provided by Homebrew's pytorch formula.
     venv = virtualenv_install_with_resources(without: %w[hf-xet tokenizers])
+    hf_xet_version = resource("hf-xet").version
+    tokenizers_version = resource("tokenizers").version
     system venv.root/"bin/python", "-m", "pip", "install", "--no-deps",
-           "hf-xet", "sqlite-vec", "tokenizers"
+           "hf-xet==#{hf_xet_version}",
+           "sqlite-vec",
+           "tokenizers==#{tokenizers_version}"
     python_executable = venv.root/"bin/python"
     manage_py_script = venv.site_packages/"manage.py"
     celery_executable = venv.root/"bin/celery"
