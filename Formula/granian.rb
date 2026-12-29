@@ -3,8 +3,8 @@ class Granian < Formula
 
   desc "Rust HTTP server for Python ASGI/RSGI/WSGI applications"
   homepage "https://github.com/emmett-framework/granian"
-  url "https://files.pythonhosted.org/packages/b2/5e/b8d6c268d6fada1ae69c124347f50f46c35be334cd80c7ac99a27782ca9e/granian-2.8.10.tar.gz"
-  sha256 "18107b45703806c3976afb0099ccd0fff079c3510be34b85e2e90d2e16953863"
+  url "https://files.pythonhosted.org/packages/18/fc/1f88736b1b91b8387fc4c861ed2e8261289455a3fb0ff5a2b730be0bed2a/granian-3.0.0.tar.gz"
+  sha256 "c046ebbac4bbff2b521307fac3b232c54768ca166952bd1020f4cbf03cf6f39e"
   license "BSD-3-Clause"
 
   bottle do
@@ -31,8 +31,8 @@ class Granian < Formula
   end
 
   resource "uvloop" do
-    url "https://files.pythonhosted.org/packages/fa/42/02c739ce85fb2ee8d99212c61417da8140c6b87e9d97c430bea520d76044/uvloop-0.23.0.tar.gz"
-    sha256 "28d160f51ab4da3b187063652e643dea6831072add4adc1e6d62afbe73b6be27"
+    url "https://files.pythonhosted.org/packages/4f/07/10cae3b876535a0b9d7fedbafb15a25b3c076aad6908cf06810c9447c453/uvloop-0.24.0.tar.gz"
+    sha256 "5249873ab53a31c2593c5edcfe0cbb334c733b3f15740e0b8576bb3b66c7ce3b"
   end
 
   def python3
