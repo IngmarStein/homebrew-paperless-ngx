@@ -9,10 +9,10 @@ class Granian < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/ingmarstein/paperless-ngx"
-    manifest_sha256 "efbf34179b629ae7205052d588ae834e43cbd6829b6202169506bab76f18486d"
-    sha256 cellar: :any, arm64_golden_gate: "4181bf4af297ea071433b45b2d667c82912b7f0d173ed22da7eb96a08c355751"
-    sha256 cellar: :any, arm64_tahoe:       "6374adde22d69ac460b7c22741e42c4c9297bcf29a9fa9ec6e9d47062292b7b7"
-    sha256 cellar: :any, x86_64_linux:      "569873fbbf11e18a96df0713f92ada9be92dfade5fd6b2eb961d1bddca31bdac"
+    manifest_sha256 "2c24ba476af7ccb6a4a55fd598b34e46841d4505cd02465c337f10e77aaa33bc"
+    sha256 cellar: :any, arm64_golden_gate: "5c7992977b801aaea30585e76039fd751d6a38095b0590f6220c71072eb59e4c"
+    sha256 cellar: :any, arm64_tahoe:       "77d5e66f6204bc868c7f8bd27a9abeff8c9036d0c0c5c39d83d4f3e3e5fcaca5"
+    sha256 cellar: :any, x86_64_linux:      "90c7cbc2da64ec26a539d0326fedb7e150821f7af4e366a3d80d93dcd805ad7d"
   end
 
   depends_on "maturin" => :build
